@@ -19,6 +19,10 @@ SYNONYMS = {
     "phone": "mobile device",
     "homework": "assignment marking",
     "dress": "attire clothing",
+    "pupil": "student",
+    "mobile": "phone",
+    "hand back": "return marked",
+    "corrected": "marked",
 }
 
 

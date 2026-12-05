@@ -1,7 +1,8 @@
 """Load policy files, split them into passages, and build a TF-IDF index."""
+import re
 from pathlib import Path
 
-from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS, TfidfVectorizer
 
 POLICY_DIR = Path(__file__).resolve().parent.parent / "data" / "policies"
 
@@ -41,11 +42,26 @@ def load_passages(policy_dir=POLICY_DIR):
     return passages
 
 
+def tokenize(text):
+    """Lowercase, drop common words, and treat simple plurals as one word."""
+    words = re.findall(r"[a-z0-9]+", text.lower())
+    tokens = []
+    for w in words:
+        if w in ENGLISH_STOP_WORDS:
+            continue
+        if len(w) > 3 and w.endswith("s") and not w.endswith("ss"):
+            w = w[:-1]
+        tokens.append(w)
+    return tokens
+
+
 def build_index(passages):
     """Turn each passage into a TF-IDF vector. Returns the vectorizer and matrix."""
     corpus = [f"{p['section']} {p['tags']} {p['text']}" for p in passages]
     vectorizer = TfidfVectorizer(
-        stop_words="english",
+        tokenizer=tokenize,
+        token_pattern=None,
+        lowercase=False,
         ngram_range=(1, 2),
         sublinear_tf=True,
     )

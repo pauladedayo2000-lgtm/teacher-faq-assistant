@@ -5,7 +5,7 @@ A retrieval tool that answers teacher questions about school policy by returning
 - **Live app:** https://teacher-faq-assistant.onrender.com
 - **API page:** https://teacher-faq-assistant.onrender.com/docs
 - **Presentation (PDF):** https://github.com/pauladedayo2000-lgtm/teacher-faq-assistant/blob/main/docs/presentation.pdf
-- **Demo video:** [FILL IN (your video link)](https://drive.google.com/file/d/1dl2i_ohLj8HzPp2lOqK1GPiQp4_1E6WP/view?usp=drive_link)
+- **Demo video:** (https://drive.google.com/file/d/1dl2i_ohLj8HzPp2lOqK1GPiQp4_1E6WP/view?usp=drive_link)
 - **Pathway:** AI Engineering
 
 The live app runs on Render's free plan. If it has been idle, the first load can take up to a minute.

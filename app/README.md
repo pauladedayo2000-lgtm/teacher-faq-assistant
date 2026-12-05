@@ -5,7 +5,7 @@ A retrieval tool that answers teacher questions about school policy by returning
 - **Live app:** https://teacher-faq-assistant.onrender.com
 - **API page:** https://teacher-faq-assistant.onrender.com/docs
 - **Presentation (PDF):** https://github.com/pauladedayo2000-lgtm/teacher-faq-assistant/blob/main/docs/presentation.pdf
-- **Demo video:** FILL IN (your video link)
+- **Demo video:** https://drive.google.com/file/d/1dl2i_ohLj8HzPp2lOqK1GPiQp4_1E6WP/view?usp=drive_link
 - **Pathway:** AI Engineering
 
 The live app runs on Render's free plan. If it has been idle, the first load can take up to a minute.
@@ -115,7 +115,7 @@ Example response for "How many sick days can I take?":
 - All data is **synthetic**. The 10 documents describe a fictional school, Greenfield Academy, and contain no real school or personal data.
 - Topics: sick leave, annual leave, lesson plans, grading deadlines, student discipline, parent meetings, exam invigilation, dress code, professional development, device use.
 - Each document has one `#` title. Each `##` section is one passage with a `tags:` line used for matching.
-- The index holds FILL IN passages (run `python -m app.index_builder` to see the count).
+- The index holds 55 passages (run `python -m app.index_builder` to see the count).
 - Assumption: the policy files are the only approved source. Anything not in them gets no answer.
 
 ## Evaluation

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher FAQ Assistant</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 720px; margin: 30px auto; padding: 0 16px; color: #222; }
+  h1 { font-size: 1.4rem; }
+  input { width: 70%; padding: 10px; font-size: 1rem; }
+  button { padding: 10px 14px; font-size: 1rem; cursor: pointer; }
+  .card { border: 1px solid #ccc; border-radius: 6px; padding: 12px; margin: 12px 0; }
+  .none { background: #fff4e5; border-color: #e0b36b; }
+  .source { font-size: 0.85rem; color: #555; margin: 6px 0; }
+  .flag { font-size: 0.8rem; padding: 4px 8px; }
+</style>
+</head>
+<body>
+<h1>Greenfield Academy Teacher FAQ Assistant</h1>
+<p>Ask a question about school policy. Answers come only from approved policy documents.</p>
+<input id="q" placeholder="e.g. How many sick days do I get?">
+<button onclick="ask()">Search</button>
+<div id="out"></div>
+
+<script>
+const out = document.getElementById("out");
+document.getElementById("q").addEventListener("keydown", e => { if (e.key === "Enter") ask(); });
+
+async function post(url, body) {
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  });
+  return res.json();
+}
+
+async function ask() {
+  const question = document.getElementById("q").value;
+  out.textContent = "Searching...";
+  const data = await post("/search", { question });
+  out.textContent = "";
+
+  if (!data.answer_found) {
+    const box = document.createElement("div");
+    box.className = "card none";
+    box.textContent = data.message;
+    out.appendChild(box);
+    return;
+  }
+
+  data.results.forEach(r => {
+    const card = document.createElement("div");
+    card.className = "card";
+    const text = document.createElement("div");
+    text.textContent = r.text;
+    const src = document.createElement("div");
+    src.className = "source";
+    src.textContent = "Source: " + r.doc_title + " > " + r.section + " (" + r.id + ", score " + r.score + ")";
+    const flag = document.createElement("button");
+    flag.className = "flag";
+    flag.textContent = "Not helpful? Flag this";
+    flag.onclick = async () => {
+      await post("/flag", { question: data.question, note: r.id });
+      flag.textContent = "Flagged. Thank you.";
+      flag.disabled = true;
+    };
+    card.append(text, src, flag);
+    out.appendChild(card);
+  });
+}
+</script>
+</body>
+</html>
